@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>Before 试玩人生 · 大学生的第一次探索</title>
+  <link rel="stylesheet" href="style.css?v=stories-2">
+  <link rel="stylesheet" href="refinements.css?v=stories-2">
+  <link rel="stylesheet" href="feedback.css">
+  <link rel="stylesheet" href="trial.css?v=5">
+  <link rel="stylesheet" href="before-v2.css?v=1">
+</head>
+<body>
+  <aside id="mode-bar" hidden aria-label="独立体验">
+    <strong>独立体验空间</strong>
+    <button data-action="reset-demo">重置体验</button>
+    <button data-action="exit-demo">退出</button>
+  </aside>
+  <p id="storage-warning" role="alert" hidden></p>
+  <main id="app"><p role="status">正在打开 Before…</p></main>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <dialog id="modal"></dialog>
+
+  <template id="profile-fields">
+    <label class="field"><span>实践类型</span><select name="kind">
+      <option>自动匹配</option><option>销售</option><option>创作</option><option>学习</option><option>实践</option>
+    </select></label>
+    <label class="field"><span>当前经验水平</span><select name="level">
+      <option>初次尝试</option><option>有些基础</option><option>已有经验</option>
+    </select></label>
+    <div class="metric-grid">
+      <label class="field"><span>可投入时间（分钟/次）</span><input type="number" min="1" max="1440" step="1" name="minutes" placeholder="如 30"></label>
+      <label class="field"><span>可接受预算（元）</span><input type="number" min="0" max="99999999" step="0.01" name="budget" placeholder="可以是 0"></label>
+    </div>
+    <label class="field"><span>已有技能</span><input name="skills" maxlength="160"></label>
+    <label class="field"><span>已有资源</span><input name="resources" maxlength="120" placeholder="例如社团群、设计软件、样稿"></label>
+    <label class="field"><span>希望解决的问题</span><textarea name="problem" maxlength="160" placeholder="例如同学会接受怎样的价格？"></textarea></label>
+  </template>
+  <template id="feedback-form-template">
+    <form id="feedback-form">
+      <label class="field"><span>数字的默认口径</span><select name="mode">
+        <option value="delta">本次新增</option><option value="total">截至本次的计划累计</option>
+      </select></label>
+      <p class="hint">所有字段选填。没有收入可以填 0，未统计请留空。累计值只覆盖该指标之前的合计，之后的新增继续累加。各项可单独切换。</p>
+      <div id="common-metrics" class="metric-grid"></div>
+      <details id="other-metrics"><summary>更多可选指标</summary><div class="metric-grid"></div></details>
+      <label class="field"><span>外部评价</span><textarea name="evaluation" maxlength="2000"></textarea></label>
+      <label class="field"><span>作品链接</span><input type="url" name="url" placeholder="https://" maxlength="2048"></label>
+      <label class="field"><span>个人感受</span><textarea name="feeling" maxlength="2000"></textarea></label>
+      <p class="form-error" role="alert"></p>
+      <button class="primary" type="submit">保存现实反馈</button>
+    </form>
+  </template>
+  <template id="decision-options">
+    <div class="decision-options">
+      <button class="card" data-action="next-stage">继续探索 <small>保留本计划，追加下一阶段任务</small></button>
+      <button class="card" data-action="redirect-plan">调整方向 <small>换一种实践方式，或更换目标</small></button>
+      <button class="card" data-action="end-plan">结束本次试玩 <small>归档并保留全部记录</small></button>
+    </div>
+  </template>
+  <script src="model.js?v=choices-1"></script>
+  <script src="exploration-data.js?v=choices-1"></script>
+  <script src="story-data.js?v=choices-1"></script>
+  <script src="method-data.js?v=choices-1"></script>
+  <script src="trial.js?v=choices-1"></script>
+  <script src="app.js?v=choices-1"></script>
+  <script src="library.js?v=choices-1"></script>
+  <script src="trial-views.js?v=choices-1"></script>
+  <script src="feedback.js?v=choices-1"></script>
+  <script src="resources-data.js?v=choices-1"></script>
+  <script src="tasks-data.js?v=choices-1"></script>
+  <script src="directions-data.js?v=choices-1"></script>
+  <script src="validation-data.js?v=choices-1"></script>
+  <script src="story-recommendation.js?v=choices-1"></script>
+  <script src="discovery.js?v=choices-1"></script>
+  <script src="story-links.js?v=choices-1"></script>
+  <script src="choices.js?v=choices-1"></script>
+  <script src="practice.js?v=choices-1"></script>
+</body>
+</html>
